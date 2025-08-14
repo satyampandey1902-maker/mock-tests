@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Paid Mock Test 1</title>
+</head>
+<body>
+  <h1>Paid Mock Test 1</h1>
+
+  <p>Enter Unlock Code to Start the Test:</p>
+  <input type="text" id="code" placeholder="Enter Code">
+  <button onclick="checkCode()">Start Test</button>
+
+  <div id="paidTest" style="display:none;">
+    <form id="quizForm">
+      <p>1. Who is the President of India?</p>
+      <input type="radio" name="q1" value="Droupadi Murmu">Droupadi Murmu<br>
+      <input type="radio" name="q1" value="Ram Nath Kovind">Ram Nath Kovind<br>
+
+      <p>2. What is 5 + 7?</p>
+      <input type="radio" name="q2" value="12">12<br>
+      <input type="radio" name="q2" value="11">11<br>
+
+      <br>
+      <button type="button" onclick="checkQuiz()">Submit</button>
+    </form>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkCode(){
+      var code = document.getElementById("code").value;
+      if(code=="QUIZ50"){ // Unlock Code for Paid Test
+        document.getElementById("paidTest").style.display="block";
+      } else {
+        alert("Wrong Code! Please pay to get the code.");
+      }
+    }
+
+    function checkQuiz() {
+      var score = 0;
+      if(document.querySelector('input[name="q1"]:checked').value == "Droupadi Murmu") score++;
+      if(document.querySelector('input[name="q2"]:checked').value == "12") score++;
+      document.getElementById("result").innerText = "Your score: " + score + "/2";
+    }
+  </script>
+</body>
+</html>
